@@ -1,13 +1,12 @@
 let deck = genDeck();
-mischen(deck);
-
+deck = mischen(deck);
 const display = new ScoreDisplay(0);
 
-for (let i = 0; i < 10; i++) {
-    const karte = deck[i];
-    mischen(deck);
-    karte.show();
-    karte.back();
+for (let i = 0; i < 8; i++) {
+    deck[i].show();
+    deck[i].back();
+    console.log("Karten im Deck:", deck.length);
+    console.log("Karten im HTML:", document.querySelectorAll(".card").length);
 }
 
 function addScore(score) {

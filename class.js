@@ -136,7 +136,7 @@ function tauschen(array, a, b) {
 
 
 function mischen(array) {
-    const max = 52;
+    const max = 51;
     for (let i = 0; i < 200; i++) {
         const a = random(0, max);
         const b = random(0, max);
