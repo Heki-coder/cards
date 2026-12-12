@@ -1,8 +1,9 @@
 let deck = genDeck();
 deck = mischen(deck);
 const display = new ScoreDisplay(0);
+const onTable = 8;
 
-for (let i = 0; i < 8; i++) {
+for (let i = 0; i < onTable; i++) {
     deck[i].show();
     deck[i].back();
     console.log("Karten im Deck:", deck.length);
@@ -20,7 +21,11 @@ function addScore(score) {
         else if (display.score > 17) {
             info = new Info("Verloren", display.score);
         }
-
+        if (display.score >= 17) {
+            for (let i = 0; i < onTable; i++) {
+                deck[i].kill();
+            }
+        }
         setTimeout(() => {
             info.kill();
             window.location.href = "index.html";
