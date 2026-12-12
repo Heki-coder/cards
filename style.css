@@ -1,0 +1,281 @@
+
+/* =========================
+   SPIELTISCH
+========================= */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at center, #267b4c, #103d29);
+    font-family: Arial, sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-table {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+
+    width: 90%;
+    min-height: 250px;
+}
+
+/* =========================
+   KARTENPLATZ
+========================= */
+
+.card-slot {
+    width: 140px;
+    height: 200px;
+    border: 2px dashed #ffffff55;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================
+   KARTEN
+========================= */
+
+.card {
+    width: 140px;
+    height: 200px;
+    box-sizing: border-box;
+    background: #fffdf7;
+    color: #171717;
+    border-radius: 12px;
+    border: 1px solid #d5d0c4;
+    padding: 10px;
+    position: relative;
+    box-shadow: 3px 6px 12px #0006;
+    transition: transform 0.25s, box-shadow 0.25s;
+    margin: 10px;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 5px 12px 20px #0008;
+}
+
+/* =========================
+   KARTENWERTE
+========================= */
+
+.card-value {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.card-symbol {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 65px;
+}
+
+.card-bottom {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    transform: rotate(180deg);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* KARTENFARBEN */
+
+.card-heart,
+.card-diamond {
+    color: #d21f32;
+}
+
+.card-spade,
+.card-club {
+    color: #171717;
+}
+
+/* =========================
+   ECKTE KARTE
+========================= */
+
+.card-back {
+    overflow: hidden;
+    background-color: #142e65;
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            transparent 0 7px,
+            #ffffff12 7px 9px
+        );
+    border: 5px solid #d8b96e;
+    outline: 2px solid #fff0c2;
+    outline-offset: -10px;
+}
+
+.card-back::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 2px solid #d8b96e;
+    border-radius: 5px;
+}
+
+.card-back::after {
+    content: "♠";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 85px;
+    color: #e6ca88;
+    text-shadow: 0 3px 8px #0008;
+}
+
+/* =========================
+   KARTENSTAPEL
+========================= */
+
+.card-deck {
+    position: relative;
+    width: 140px;
+    height: 200px;
+    cursor: pointer;
+}
+
+.card-deck::before,
+.card-deck::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: #142e65;
+    border: 3px solid #d8b96e;
+}
+
+.card-deck::before {
+    transform: translate(-6px, -5px);
+}
+
+.card-deck::after {
+    transform: translate(-3px, -2px);
+}
+
+.card-deck .card-back {
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateX(70px) rotate(10deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) rotate(0);
+    }
+}
+
+.card-new {
+    animation: cardAppear 0.45s ease-out;
+}
+
+/* =========================
+   KLEINE BILDSCHIRME
+========================= */
+
+@media (max-width: 500px) {
+    .card-table {
+        gap: 25px;
+    }
+
+    .card,
+    .card-slot,
+    .card-deck {
+        width: 115px;
+        height: 165px;
+    }
+
+    .card-symbol {
+        font-size: 50px;
+    }
+}
+
+
+.score-display {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translate(-50%);
+
+    padding: 15px 25px;
+    background: #103d29;
+    border: 2px solid #d8b96e;
+    border-radius: 12px;
+
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+
+    box-shadow: 0 4px 12px #0005;
+}
+
+/* =========================
+   MODERNE ALERTS
+========================= */
+
+/* =========================
+   ALERTS
+========================= */
+
+.info-alert {
+    position: fixed;
+    top: 20px;
+    padding: 14px 24px;
+
+    background: linear-gradient(
+        135deg,
+        #192b50,
+        #263e70
+    );
+
+    color: #fffdf7;
+    border: 2px solid #d8b96e;
+    border-radius: 14px;
+
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+
+    box-shadow:
+        0 8px 25px #0007,
+        inset 0 1px 0 #ffffff30;
+
+    z-index: 1000;
+}
+
+.title-alert {
+    left: 20px;
+}
+
+.score-alert {
+    right: 20px;
+}
